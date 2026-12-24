@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workout tracker</title>
+<meta name="claude:search" content="A phone workout log for training at home with dumbbells, push-ups and pull-ups, Monday to Friday. Each set is a hex dumbbell: one end is the weight, the other the reps, with big plus and minus buttons. Suggests when to go up in weight. Has a rest timer, a honeycomb of training days, charts and an editable plan. Deep blue with an ice blue accent. Also called a gym log or training diary.">
+<meta name="description" content="A phone workout log for training at home. Log each set on a hex dumbbell, rest with a timer and watch your training days fill a honeycomb. Works offline.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- The coloured area at the top. Each screen fills it with its own picture. -->
+<header>
+  <div class="wrap">
+    <div class="title-row">
+      <h1 id="title">Workout</h1>
+      <p id="subtitle"></p>
+    </div>
+    <div id="day-strip" role="group" aria-label="Training days"></div>
+    <div id="stage"></div>
+  </div>
+</header>
+
+<!-- The area below it. Also filled in by JavaScript. -->
+<main class="wrap" id="screen"></main>
+
+<!-- Always at the bottom: a message, the rest timer and the menu. -->
+<footer>
+  <div id="message" role="status" hidden><span id="message-text"></span><button id="message-undo">Undo</button></div>
+  <div id="rest" hidden>
+    <span id="rest-clock" role="timer"></span>
+    <button data-rest="-15">−15 s</button>
+    <button data-rest="15">+15 s</button>
+    <button data-rest="skip">Skip</button>
+  </div>
+  <nav aria-label="Screens">
+    <button data-screen="train">Train</button>
+    <button data-screen="progress">Progress</button>
+    <button data-screen="plan">Plan</button>
+  </nav>
+</footer>
+
+<!-- Order matters: each file uses things made by the files above it. -->
+<script src="js/helpers.js"></script>
+<script src="js/data.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/train.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sync.js"></script>
+</body>
+</html>

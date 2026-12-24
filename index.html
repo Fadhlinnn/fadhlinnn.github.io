@@ -6,7 +6,7 @@
 <title>Fadhlin: projects</title>
 <meta name="description" content="Projects by Fadhlin, an AI student who builds software around cars and computers.">
 <meta property="og:title" content="Fadhlin: projects">
-<meta property="og:description" content="A car trouble checker, a home screen for my Proton Inspira, and my own Windows desktop.">
+<meta property="og:description" content="A car trouble checker, a home screen for my Proton Inspira, my own Windows desktop and a workout tracker.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fadhlinnn.github.io/">
 <meta name="theme-color" content="#000000">
@@ -81,6 +81,14 @@ summary::-webkit-details-marker { display: none; }
 summary::before { content: "+"; font-size: 26px; line-height: 1; width: 18px; }
 details[open] summary::before { content: "\2212"; }
 details div { display: grid; gap: 14px; padding: 4px 0 12px; }
+#workout-tracker { background: #16275c; }
+#workout-tracker .btn { background: #a5dcff; color: #0f1f4f; }
+#workout-tracker .btn:hover { background: #d6efff; }
+#workout-tracker .quiet:hover { color: #a5dcff; }
+#workout-tracker dl { border-color: #38508f; }
+#workout-tracker dt { color: #a9b9e6; }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.phones img { border-radius: 14px; }
 
 /* About */
 .about { background: var(--band); padding-block: clamp(56px, 8vw, 104px); }
@@ -144,7 +152,8 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
           <li><a href="#kereta-sakit-apa" data-line="A car trouble checker for drivers in Malaysia">Kereta sakit apa?</a></li>
           <li><a href="#inspiralink" data-line="A home screen for my Proton Inspira">InspiraLink</a></li>
           <li><a href="#redline" data-line="My own Windows desktop">Redline</a></li>
-          <li><a href="#next" data-next data-line="Not built yet, so it's in the red zone">Workout tracker</a></li>
+          <li><a href="#workout-tracker" data-line="A phone log for training at home">Workout tracker</a></li>
+          <li><a href="#next" data-next data-line="Not built yet, so it's in the red zone">Car logbook</a></li>
         </ul>
       </div>
       <div class="dial" id="dial" hidden>
@@ -224,6 +233,28 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
   </div>
 </section>
 
+<section class="job" id="workout-tracker">
+  <div class="wrap split">
+    <div class="words">
+      <h2>Workout tracker</h2>
+      <p class="lead">Log a set in one tap, and know when to lift heavier.</p>
+      <p>It's made for training at home with dumbbells, so each set is drawn as one: the weight on one end, the reps on the other.</p>
+      <p>The app fills in last time's numbers and times the rest. Once every set reaches its target, it suggests the next weight. It works offline, and workouts stay on your device.</p>
+      <dl><dt>Built with</dt><dd>HTML, CSS and JavaScript, plus a small Java app for Android</dd><dt>Status</dt><dd>Live, version 2.3</dd></dl>
+      <div class="acts">
+        <a class="btn" href="workout-tracker/?demo">Try it with sample workouts</a>
+        <a class="quiet" href="workout-tracker/">Open the app</a>
+        <a class="quiet" href="https://github.com/Fadhlinnn/fadhlinnn.github.io/tree/main/workout-tracker">See the code</a>
+      </div>
+    </div>
+    <div class="phones">
+      <button class="zoom"><img src="workout-tracker/screenshots/train.png" width="780" height="1688" loading="lazy" alt="Workout tracker: a set of goblet squats drawn as a hex dumbbell, 18 kg on one end and 10 reps on the other, with a suggestion to try 20 kg"></button>
+      <button class="zoom"><img src="workout-tracker/screenshots/progress.png" width="780" height="1688" loading="lazy" alt="Progress screen: eight weeks of training days as a honeycomb, with a line chart below"></button>
+      <button class="zoom"><img src="workout-tracker/screenshots/plan.png" width="780" height="1688" loading="lazy" alt="Plan screen: changing the sets and reps of one exercise"></button>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <section class="about" id="about">
@@ -234,7 +265,7 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
     </div>
     <div>
       <h2 id="next">Next</h2>
-      <p>A workout tracker.</p>
+      <p>A car logbook and a money tracker.</p>
       <h2 id="contact">Contact</h2>
       <div class="acts">
         <a class="btn" href="https://www.linkedin.com/in/ariff-fadhlin">LinkedIn</a>
