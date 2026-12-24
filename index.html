@@ -81,25 +81,19 @@ summary::-webkit-details-marker { display: none; }
 summary::before { content: "+"; font-size: 26px; line-height: 1; width: 18px; }
 details[open] summary::before { content: "\2212"; }
 details div { display: grid; gap: 14px; padding: 4px 0 12px; }
-/* Glovebox is pit board yellow, with black slats like the ones in the app. */
-#glovebox { background: #ffd21f; color: #17130a; }
-#glovebox :focus-visible { outline-color: #000; }
+/* Glovebox is black with the cabin light coming up from below, like the bar in the app. */
+#glovebox { background: radial-gradient(90% 46% at 50% 104%, #7a0d1e 0, #2c060d 52%, transparent 82%) #000; }
 #glovebox .split { margin-top: 40px; }
-#glovebox dl { border-color: #b8930a; }
-#glovebox dt, #glovebox .note { color: #54450a; }
-#glovebox .note { font-size: 16px; margin-top: 10px; }
-#glovebox .quiet:hover { color: #000; text-decoration-thickness: 3px; }
-#glovebox video { display: block; width: 100%; height: auto; margin-top: 36px; border-radius: 8px; background: #000; }
-.guess { background: #0c0c0d; color: var(--mark); border-radius: 8px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px; }
-.guess label { font: 700 clamp(26px, 3vw, 34px)/1 "Barlow Condensed", sans-serif; color: #ffd21f; }
-.guess input { width: 100%; min-height: 52px; padding: 8px 14px; border: 1px solid #55565a; border-radius: 6px; background: #1c1d20; color: #fff; font: inherit; }
-#glovebox .guess input:focus-visible { outline-color: #ffd21f; }
+#glovebox .note { color: var(--dim); font-size: 16px; margin-top: 10px; }
+#glovebox video { display: block; width: 100%; height: auto; margin-top: 36px; border: 1px solid var(--line); border-radius: 8px; background: #000; }
+.guess { background: #0c0c0d; border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px; }
+.guess label { font: 700 clamp(26px, 3vw, 34px)/1 "Barlow Condensed", sans-serif; }
+.guess input { width: 100%; min-height: 52px; padding: 8px 14px; border: 1px solid #6b5a5b; border-radius: 6px; background: #1c1d20; color: #fff; font: inherit; }
 .guess ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .guess li button { min-height: 44px; padding: 6px 14px; border: 0; border-radius: 6px; background: #2a2b2f; color: #fff; font-size: 16px; overflow-wrap: anywhere; }
 .guess li button:hover { background: #3b3c41; }
-#glovebox .guess button:focus-visible { outline-color: #ffd21f; }
 .guess output { display: block; min-height: 5.4em; }
-.guess output b { display: block; font: 700 clamp(36px, 4.6vw, 54px)/1 "Barlow Condensed", sans-serif; }
+.guess output b { display: block; color: #ff5a6e; font: 700 clamp(36px, 4.6vw, 54px)/1 "Barlow Condensed", sans-serif; }
 .guess small { color: var(--dim); font-size: 15px; }
 #workout-tracker { background: #16275c; }
 #workout-tracker .btn { background: #a5dcff; color: #0f1f4f; }
