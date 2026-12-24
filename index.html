@@ -87,6 +87,11 @@ details div { display: grid; gap: 14px; padding: 4px 0 12px; }
 .about .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .about .btn { background: #000; }
 .about .btn:hover { background: #2a0509; }
+.about .acts { gap: 12px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 12px; font-size: 20px; }
+.mail a { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
+.mail button { border: 0; padding: 0; background: none; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
+.about .mail button:hover { color: #ffd0d6; }
 .about h2 { margin-bottom: 20px; }
 .about h2:not(:first-child) { margin-top: 48px; }
 footer { padding-block: 20px; }
@@ -231,7 +236,12 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
       <h2 id="next">Next</h2>
       <p>A workout tracker.</p>
       <h2 id="contact">Contact</h2>
-      <p><a class="btn" href="https://github.com/Fadhlinnn">Fadhlinnn on GitHub</a></p>
+      <div class="acts">
+        <a class="btn" href="https://www.linkedin.com/in/muhammad-ariff-fadhlin-bin-suffian-1737a9444">LinkedIn</a>
+        <a class="btn" href="https://github.com/Fadhlinnn">GitHub</a>
+      </div>
+      <!-- The address is written with "at" and "dot" here so simple spam bots miss it. Script part 4 turns it into a real link. -->
+      <p class="mail"><span id="mail">fadhlinariff80 at gmail dot com</span> <button class="quiet" id="copy" hidden>Copy email</button></p>
     </div>
   </div>
 </section>
@@ -311,6 +321,18 @@ document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () =
   const from = b.querySelector('img'), to = box.querySelector('img'); to.src = from.src; to.alt = from.alt; box.showModal();
 }));
 box.addEventListener('click', e => { if (e.target.tagName !== 'IMG') box.close(); });
+
+/* 4. Build the email link, and let people copy it if they have no mail app set up. */
+const mail = $('#mail'), copy = $('#copy'), address = mail.textContent.replace(' at ', '@').replace(' dot ', '.');
+mail.innerHTML = `<a href="mailto:${address}">${address}</a>`;
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(address); copy.textContent = 'Copied'; }
+    catch { copy.textContent = 'Could not copy'; }
+    setTimeout(() => copy.textContent = 'Copy email', 2000);
+  });
+}
 }
 </script>
 </body>
