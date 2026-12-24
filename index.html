@@ -6,7 +6,7 @@
 <title>Fadhlin: projects</title>
 <meta name="description" content="Projects by Fadhlin, an AI student who builds software around cars and computers.">
 <meta property="og:title" content="Fadhlin: projects">
-<meta property="og:description" content="A car trouble checker, a home screen for my Proton Inspira, my own Windows desktop and a workout tracker.">
+<meta property="og:description" content="A car trouble checker, a home screen for my Proton Inspira, my own Windows desktop, a file explorer that learns, and a workout tracker.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fadhlinnn.github.io/">
 <meta name="theme-color" content="#000000">
@@ -81,6 +81,26 @@ summary::-webkit-details-marker { display: none; }
 summary::before { content: "+"; font-size: 26px; line-height: 1; width: 18px; }
 details[open] summary::before { content: "\2212"; }
 details div { display: grid; gap: 14px; padding: 4px 0 12px; }
+/* Glovebox is pit board yellow, with black slats like the ones in the app. */
+#glovebox { background: #ffd21f; color: #17130a; }
+#glovebox :focus-visible { outline-color: #000; }
+#glovebox .split { margin-top: 40px; }
+#glovebox dl { border-color: #b8930a; }
+#glovebox dt, #glovebox .note { color: #54450a; }
+#glovebox .note { font-size: 16px; margin-top: 10px; }
+#glovebox .quiet:hover { color: #000; text-decoration-thickness: 3px; }
+#glovebox video { display: block; width: 100%; height: auto; margin-top: 36px; border-radius: 8px; background: #000; }
+.guess { background: #0c0c0d; color: var(--mark); border-radius: 8px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px; }
+.guess label { font: 700 clamp(26px, 3vw, 34px)/1 "Barlow Condensed", sans-serif; color: #ffd21f; }
+.guess input { width: 100%; min-height: 52px; padding: 8px 14px; border: 1px solid #55565a; border-radius: 6px; background: #1c1d20; color: #fff; font: inherit; }
+#glovebox .guess input:focus-visible { outline-color: #ffd21f; }
+.guess ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.guess li button { min-height: 44px; padding: 6px 14px; border: 0; border-radius: 6px; background: #2a2b2f; color: #fff; font-size: 16px; overflow-wrap: anywhere; }
+.guess li button:hover { background: #3b3c41; }
+#glovebox .guess button:focus-visible { outline-color: #ffd21f; }
+.guess output { display: block; min-height: 5.4em; }
+.guess output b { display: block; font: 700 clamp(36px, 4.6vw, 54px)/1 "Barlow Condensed", sans-serif; }
+.guess small { color: var(--dim); font-size: 15px; }
 #workout-tracker { background: #16275c; }
 #workout-tracker .btn { background: #a5dcff; color: #0f1f4f; }
 #workout-tracker .btn:hover { background: #d6efff; }
@@ -153,6 +173,7 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
           <li><a href="#kereta-sakit-apa" data-line="A car trouble checker for drivers in Malaysia">Kereta sakit apa?</a></li>
           <li><a href="#inspiralink" data-line="A home screen for my Proton Inspira">InspiraLink</a></li>
           <li><a href="#redline" data-line="My own Windows desktop">Redline</a></li>
+          <li><a href="#glovebox" data-line="A file explorer that learns where files belong">Glovebox</a></li>
           <li><a href="#workout-tracker" data-line="A phone log for training at home">Workout tracker</a></li>
         </ul>
       </div>
@@ -232,6 +253,41 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
           <a class="quiet" href="https://github.com/Fadhlinnn/redline">See the code</a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="job" id="glovebox">
+  <div class="wrap">
+    <h2>Glovebox</h2>
+    <p class="lead">A file explorer with my subjects as tabs. It learns where each file belongs.</p>
+    <video controls muted playsinline preload="none" width="1280" height="760" poster="glovebox/pit-board.jpg" aria-label="Screen recording of Glovebox: searching, sorting Downloads, storage and split view"><source src="glovebox/demo.mp4" type="video/mp4"></video>
+    <p class="note">The files and drive sizes in this recording are samples.</p>
+    <div class="split">
+      <div class="words">
+        <p>My Downloads folder was full of lab sheets with no home. Glovebox reads the names of the files already in my subject folders, then suggests where a new one should go. It moves nothing until I agree, and every move can be undone.</p>
+        <p>It also finds any file in a few letters, counts down my due dates and shows what is filling my drives.</p>
+        <details>
+          <summary>How the sorting works</summary>
+          <div>
+            <p>It's naive Bayes, the method behind early spam filters. It counts which words appear in each subject's file names. Then each word in a new name votes, and the votes are multiplied together.</p>
+            <p>If it is less than 60% sure, it says nothing.</p>
+            <p>When I move a file, its name joins that subject, so the next guess is better.</p>
+          </div>
+        </details>
+        <dl><dt>Built with</dt><dd>Python and PySide6 (Qt), no machine learning library</dd><dt>Status</dt><dd>New, running on my own laptop. Windows only.</dd></dl>
+        <div class="acts">
+          <a class="quiet" href="https://github.com/Fadhlinnn/glovebox">See the code</a>
+        </div>
+      </div>
+      <!-- Script part 5 runs the same sorting here, on a small set of sample files. -->
+      <form class="guess" id="guess" hidden>
+        <label for="file">Try the sorting</label>
+        <input id="file" value="ANFIS tutorial.pdf" autocomplete="off" spellcheck="false" maxlength="80">
+        <ul></ul>
+        <output for="file"></output>
+        <small>It has learned from 24 sample file names in four subjects. Nothing you type leaves this page.</small>
+      </form>
     </div>
   </div>
 </section>
@@ -365,6 +421,50 @@ if (navigator.clipboard) {
     setTimeout(() => copy.textContent = 'Copy email', 2000);
   });
 }
+
+/* 5. Glovebox's sorting: the same steps as sorter.py, with sample files instead of real folders. */
+const samples = {
+  'Algorithm Analysis': ['Greedy_Knapsack.py', 'greedy vs dynamic programming.pdf', 'dynamic programming notes.pptx', 'dijkstra shortest path.py', 'sorting complexity.docx', 'shortest path lab.pdf'],
+  'Computational Intelligence': ['Fuzzy Logic lab.pdf', 'fuzzy_rules.py', 'ANFIS_Lab.zip', 'ANFIS training.ipynb', 'genetic algorithm.ipynb', 'neural network basics.pdf'],
+  'Object Oriented Programming': ['Inheritance.java', 'inheritance lab.docx', 'class diagram UML.png', 'polymorphism.java', 'java interface.pdf', 'java class exercise.docx'],
+  'Academic Writing': ['essay draft APA.docx', 'APA citation guide.pdf', 'literature review.docx', 'argumentative essay.docx', 'essay outline.docx', 'citation exercise.pdf'],
+};
+const common = new Set('lab assignment final report draft copy new group project version submission lecture chapter slide tutorial week note exercise answer document file the and of for to in vs image screenshot untitled guide basic'.split(' '));
+const wordsIn = name => {
+  const stem = name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+  return new Set((stem.match(/[a-z]+/g) || []).map(w => w.length > 4 && /[^siu]s$/.test(w) ? w.slice(0, -1) : w).filter(w => w.length > 1 && !common.has(w)));
+};
+const seen = Object.entries(samples).map(([subject, names]) => {
+  const count = {}, add = (w, k) => count[w] = (count[w] || 0) + k;
+  names.forEach(f => wordsIn(f).forEach(w => add(w, 1)));
+  wordsIn(subject).forEach(w => add(w, 4));
+  add(subject.split(' ').map(w => w[0]).join('').toLowerCase(), 4);
+  return { subject, count };
+});
+const guess = name => {
+  const votes = [];
+  for (const w of wordsIn(name)) {
+    const c = seen.map(s => Math.min(5, Object.hasOwn(s.count, w) ? s.count[w] : 0)), all = c.reduce((a, b) => a + b);
+    if (all) votes.push({ w, share: c.map(x => (x + .3) / (all + .3 * c.length)) });
+  }
+  if (!votes.length) return null;
+  const score = seen.map((_, i) => votes.reduce((a, v) => a * v.share[i], 1)), sum = score.reduce((a, b) => a + b);
+  const best = score.indexOf(Math.max(...score)), sure = score[best] / sum;
+  return { subject: seen[best].subject, sure, why: votes.filter(v => v.share[best] > 1.5 / seen.length).sort((a, b) => b.share[best] - a.share[best]).slice(0, 2).map(v => v.w) };
+};
+const form = $('#guess'), file = $('#file'), say = $('#guess output');
+const tell = () => {
+  const g = guess(file.value), line = (big, small) => { const b = document.createElement('b'); b.textContent = big; say.replaceChildren(b, small); };
+  if (!file.value.trim()) line('Type a file name', 'For example, the name of your last assignment.');
+  else if (!g) line('No idea', 'None of these words are in the sample files, so it says nothing.');
+  else if (g.sure < .6) line('Not sure enough', `Its best guess is ${g.subject}, at only ${Math.round(g.sure * 100)}%. The app would say nothing.`);
+  else line(g.subject, `${Math.round(g.sure * 100)}% sure, because of ${g.why.map(w => `"${w}"`).join(' and ')}.`);
+};
+['ANFIS tutorial.pdf', 'JavaInheritance.java', 'greedy path.py', 'holiday photo.jpg'].forEach(name => {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.type = 'button'; b.textContent = name; b.addEventListener('click', () => { file.value = name; tell(); }); li.append(b); $('#guess ul').append(li);
+});
+form.hidden = false; form.addEventListener('submit', e => e.preventDefault()); file.addEventListener('input', tell); tell();
 }
 </script>
 </body>
