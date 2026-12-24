@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fadhlin: projects</title>
+<meta name="description" content="Projects by Fadhlin, an AI student who builds software around cars and computers.">
+<!-- STAGE 1: plain on purpose. Looks come in stage 3. -->
+<style>
+body { max-width: 700px; margin: 0 auto; padding: 16px; font: 17px/1.5 sans-serif; overflow-wrap: break-word; }
+img { max-width: 100%; height: auto; }
+nav a, .links a { display: inline-block; padding: 10px 14px 10px 0; }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <h1>Fadhlin</h1>
+  <p>I'm an AI student. I build software around cars and computers.</p>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<h2 id="projects">Projects</h2>
+
+<!-- TO ADD A PROJECT: copy one <article> ... </article> block, paste it below the last one, change the text. -->
+
+<article id="kereta-sakit-apa">
+  <h3>Kereta sakit apa?</h3>
+  <p>A car trouble checker for drivers in Malaysia, in Bahasa Melayu and English.</p>
+  <img src="kereta-sakit-apa.jpg" width="984" height="634" alt="Kereta sakit apa? home screen: twelve dashboard warning lights to tap, and a search box for other symptoms">
+  <p><b>Problem:</b> a warning light comes on and you don't know if the car is still safe to drive.</p>
+  <p><b>What it does:</b> tap the light, or pick a sound, smell or feeling. It tells you to stop now, go gently to a workshop, or check it this week. It also writes a message you can send to the workshop. It covers 12 warning lights and 24 other problems.</p>
+  <p><b>Built with:</b> HTML, CSS and JavaScript in a single file.</p>
+  <p><b>Status:</b> live, test version.</p>
+  <p class="links">
+    <a href="https://fadhlinnn.github.io/kereta-sakit-apa/">Open the app</a>
+    <a href="https://github.com/Fadhlinnn/kereta-sakit-apa">See the code</a>
+  </p>
+</article>
+<hr>
+
+<article id="inspiralink">
+  <h3>InspiraLink</h3>
+  <p>A custom home screen for the Android player in my Proton Inspira.</p>
+  <p><b>Problem:</b> I didn't like the player's original interface and wanted a clean one that suits the car.</p>
+  <p><b>What it does:</b> replaces the home screen on the 10-inch display. It shows the song playing over Bluetooth with pause and skip, shows the car's speed, and beeps as a speed warning.</p>
+  <p><b>Built with:</b> Android.</p>
+  <p><b>Status:</b> finished (version 4.1) and running in my car. No public download.</p>
+</article>
+<hr>
+
+<article id="redline">
+  <h3>Redline</h3>
+  <p>A replacement desktop for my Windows laptop, styled like a car dashboard.</p>
+  <p><b>Problem:</b> I wanted my own desktop design instead of installing a ready-made theme.</p>
+  <p><b>What it does:</b> adds a notch, taskbar, Start menu and quick panel. The parking screen has a speedometer that is drawn by code, not a picture.</p>
+  <p><b>How it works:</b> the notch moves using a small spring simulation. A second process waits in the background, and if Redline crashes it brings the normal Windows taskbar back and restarts the app.</p>
+  <p><b>Built with:</b> Python and PySide6 (Qt).</p>
+  <p><b>Status:</b> running on my own laptop. No public download.</p>
+</article>
+<hr>
+
+<h2 id="about">About</h2>
+<p>I build these with AI. The ideas, design choices and testing on real devices are mine, and the code is written together with Claude. I'm now learning more of the technical side behind it.</p>
+<p>Next project: a workout tracker.</p>
+
+<h2 id="contact">Contact</h2>
+<p class="links"><a href="https://github.com/Fadhlinnn">Fadhlinnn on GitHub</a></p>
+</main>
+
+<footer><p><a href="#top">Back to top</a></p></footer>
+</body>
+</html>
