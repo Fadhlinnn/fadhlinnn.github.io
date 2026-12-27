@@ -89,8 +89,8 @@ figure img, .zoom img { border-radius: 16px; box-shadow: 0 0 0 1px var(--edge); 
 .desk { margin-top: 28px; }
 .apps { margin: 0 0 14px; }
 .desk .zoom img { aspect-ratio: 16 / 9; }
-.apps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.apps button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 8px; border: 1px solid transparent; border-radius: 16px; background: none; color: var(--dim); font-weight: 600; }
+.apps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.apps button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 8px; border: 1px solid transparent; border-radius: 16px; background: none; color: var(--dim); font-weight: 600; }
 .apps button:hover { color: #fff; background: rgb(255 255 255 / .06); }
 .apps [aria-selected=true] { color: #fff; background: rgb(255 255 255 / .1); border-color: var(--edge); box-shadow: inset 0 -3px 0 var(--neon); }
 .apps img { width: 34px; height: 34px; border-radius: 9px; }
@@ -148,7 +148,7 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
   .job > .wrap, .about > .wrap { padding: 26px 20px; border-radius: 26px; }
   .phones { gap: 8px; }
   .phones img { border-radius: 10px; }
-  .apps { gap: 2px; }
+  .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 2px; }
   .apps button { flex-direction: column; gap: 5px; padding: 8px 0; font-size: 13px; }
   .tabbed .app p { min-height: 7.5em; }
   #try { display: none; }
@@ -246,6 +246,10 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
           <button class="zoom"><img src="umbra/umbra.webp" width="1600" height="900" loading="lazy" alt="Umbra desktop: an open notch with music, processor, memory and battery, and a dock down the left side, over a photo of Mount Fuji"></button>
           <p><b>Umbra.</b> The desktop itself. It replaces the Windows taskbar with a notch, a dock and a Start menu. One shortcut finds apps, files, browser tabs and commands.</p>
         </div>
+        <div class="app" id="app-inkling">
+          <button class="zoom"><img src="umbra/inkling.webp" width="1600" height="900" loading="lazy" alt="Inkling, an offline file search: one search box, and a list of the folders it may read"></button>
+          <p><b>Inkling.</b> Finds my files by what they mean, in Indonesian or English, even when the words don't match. It also answers questions about them and shows the page it used. The AI runs on the laptop, offline.</p>
+        </div>
         <div class="app" id="app-strata">
           <button class="zoom"><img src="umbra/strata.webp" width="1600" height="900" loading="lazy" alt="Strata, a file explorer: subjects down the left side, recent files, and new downloads waiting to be sorted"></button>
           <p><b>Strata.</b> A file explorer with my subjects as tabs. It learns from my file names, then suggests where a new download belongs.</p>
@@ -256,11 +260,15 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
         </div>
         <div class="app" id="app-caret">
           <button class="zoom"><img src="umbra/caret.webp" width="1600" height="900" loading="lazy" alt="Caret, a terminal: the command git reset --hard with each part explained, and a warning that changes in three files would be lost"></button>
-          <p><b>Caret.</b> A terminal that explains each part of a command before it runs. If a command would throw away my work, it stops and offers a safer one. Still being tested.</p>
+          <p><b>Caret.</b> A terminal that explains each part of a command before it runs. If a command would throw away my work, it stops and offers a safer one.</p>
         </div>
         <div class="app" id="app-lumen">
           <button class="zoom"><img src="umbra/lumen.webp" width="1600" height="900" loading="lazy" alt="Lumen, a settings app: switches for Wi-Fi and Bluetooth, sliders for sound and brightness, and free space on each drive"></button>
           <p><b>Lumen.</b> One settings window for Wi-Fi, Bluetooth, sound, screens and colours, in the same look as everything else.</p>
+        </div>
+        <div class="app" id="app-jembatan">
+          <button class="zoom"><img src="umbra/jembatan.webp" width="1600" height="900" loading="lazy" alt="Jembatan, a bridge to a phone: a photo, a link, a message and a PDF received from an iPhone"></button>
+          <p><b>Jembatan.</b> Sends files, links and text between my iPhone and laptop over home Wi-Fi. The phone needs no app: it scans a code, and I approve it on the laptop.</p>
         </div>
     </div>
     <p class="note">Real screens from the apps, opened with sample files. Select one to enlarge it. Mount Fuji photo by Clay Banks on Unsplash.</p>
@@ -269,12 +277,13 @@ dialog img { width: auto; max-width: 100%; max-height: 100%; }
         <summary>How they work together</summary>
         <div>
           <p>They are separate programs that talk to each other. Umbra's search can jump to an open tab in Nullglow, and a colour picked in Lumen can change Strata too.</p>
+          <p>Inkling turns each piece of a file into 384 numbers using a small language model. Pieces with a similar meaning get similar numbers, so it compares numbers instead of words.</p>
           <p>The notch moves with a small spring simulation: it is pulled to its target, overshoots a little, then settles. The dial at the top of this page uses the same maths.</p>
           <p>A second process waits in the background. If Umbra crashes, it brings the normal Windows taskbar back and starts Umbra again.</p>
         </div>
       </details>
       <div class="words">
-        <dl><dt>Built with</dt><dd>Python and PySide6 (Qt). Nullglow shows web pages with Qt's Chromium engine.</dd><dt>Status</dt><dd>Running on my own laptop. No public download.</dd></dl>
+        <dl><dt>Built with</dt><dd>Python and PySide6 (Qt). Nullglow shows web pages with Qt's Chromium engine. Inkling uses a sentence embedding model, and answers through Ollama.</dd><dt>Status</dt><dd>Running on my own laptop. No public download.</dd></dl>
         <div class="acts"><a class="quiet" href="https://github.com/Fadhlinnn/redline">See the first version's code, called Redline</a></div>
       </div>
     </div>
