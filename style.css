@@ -1,0 +1,146 @@
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url(fonts/inter.woff2) format("woff2"); }
+
+/* ---- Tokens. Every size on the page comes from this list. ---- */
+:root {
+  color-scheme: dark;
+  /* space: the only gaps allowed */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  /* type: size/line, all lines divide by 4 */
+  --t-small: 400 14px/20px Inter, system-ui, sans-serif;
+  --t-body: 400 16px/24px Inter, system-ui, sans-serif;
+  --t-lead: 400 20px/28px Inter, system-ui, sans-serif;
+  --t-h3: 600 28px/32px Inter, system-ui, sans-serif;
+  --t-h2: 600 40px/48px Inter, system-ui, sans-serif;
+  --t-h1: 600 64px/64px Inter, system-ui, sans-serif;
+  /* colour: purple means "you can act on this" */
+  --bg: #09090b; --text: #fafafa; --dim: #a1a1aa;
+  --accent: #9b2cff; --accent-hover: #8a14f5; --accent-press: #7610d6; --glow: rgb(176 38 255 / .4);
+  /* surfaces and states: white laid over whatever is behind */
+  --fill: rgb(255 255 255 / .08); --hover: rgb(255 255 255 / .12); --press: rgb(255 255 255 / .2); --select: rgb(255 255 255 / .16);
+  --line: 1px solid rgb(255 255 255 / .12);
+  /* shape: controls are round, pictures are 16, small things are 8 */
+  --r-small: 8px; --r-large: 16px; --r-full: 999px;
+  /* height: flat, or floating glass. Nothing in between. */
+  --float: 0 16px 48px rgb(0 0 0 / .48);
+  --control: 48px; --fast: 160ms ease-out;
+}
+
+/* ---- Base ---- */
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: var(--s7); }
+body { color: var(--text); font: var(--t-body); }
+main { overflow-x: clip; }
+main, #umbra { scroll-margin-top: var(--s7); }
+h1 { font: var(--t-h1); letter-spacing: -.035em; text-wrap: balance; }
+h2 { font: var(--t-h2); letter-spacing: -.03em; text-wrap: balance; }
+h3 { font: var(--t-h3); letter-spacing: -.02em; }
+p { max-width: 60ch; }
+a { color: inherit; }
+img { display: block; width: 100%; height: auto; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--text); }
+[hidden] { display: none !important; }
+
+.lead { font: var(--t-lead); }
+.meta { font: var(--t-small); color: var(--dim); }
+.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+symbol * { vector-effect: non-scaling-stroke; } /* same line thickness at 16 and 20 */
+.glass { background: rgb(24 24 27 / .64); border: var(--line); box-shadow: var(--float); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
+
+/* ---- Layout: one width, one split, one gap between sections (48 + 48) ---- */
+.wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding: var(--s7) var(--s5); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6) var(--s7); align-items: start; }
+.words { display: grid; gap: var(--s4); justify-items: start; }
+.head { display: grid; gap: var(--s2); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); margin-top: var(--s2); }
+
+/* ---- Controls: three kinds, all 48 high ---- */
+.btn { display: inline-flex; align-items: center; gap: var(--s2); height: var(--control); padding-inline: var(--s5); border-radius: var(--r-full); background: var(--accent); color: var(--text); font-weight: 600; text-decoration: none; transition: background var(--fast); }
+.btn:hover { background: var(--accent-hover); }
+.btn:active { background: var(--accent-press); }
+.second { background: var(--fill); }
+.second:hover { background: var(--hover); }
+.second:active { background: var(--press); }
+#contact .acts { gap: var(--s2); }
+#copy { min-width: 136px; justify-content: center; } /* room for "Copied", so nothing moves */
+.link { display: inline-flex; align-items: center; min-height: var(--control); text-underline-offset: 4px; text-decoration-color: var(--dim); transition: text-decoration-color var(--fast); }
+.link:hover { text-decoration-color: var(--text); }
+.link:active { color: var(--dim); }
+.round { display: grid; place-items: center; width: var(--control); height: var(--control); border-radius: var(--r-full); background: var(--fill); transition: background var(--fast); }
+.round:hover { background: var(--hover); }
+.round:active { background: var(--press); }
+
+/* ---- Main menu ---- */
+.bar { position: sticky; top: var(--s4); z-index: 2; display: flex; gap: var(--s1); width: fit-content; margin: var(--s4) auto 0; padding: var(--s1); border-radius: var(--r-full); }
+.bar a { display: flex; align-items: center; height: 40px; padding-inline: var(--s4); border-radius: var(--r-full); color: var(--dim); text-decoration: none; transition: background var(--fast), color var(--fast); }
+.bar a:hover { background: var(--hover); color: var(--text); }
+.bar a:active { background: var(--press); }
+.bar a:first-child { color: var(--text); font-weight: 600; }
+.bar [aria-current] { background: var(--select); color: var(--text); }
+
+/* ---- Pictures: every one opens larger, and says so with the same icon ---- */
+.shot { position: relative; display: block; width: 100%; border-radius: var(--r-large); cursor: zoom-in; }
+.shot img { border-radius: var(--r-large); outline: var(--line); outline-offset: -1px; }
+.shot .icon { position: absolute; right: var(--s2); bottom: var(--s2); width: 32px; height: 32px; padding: var(--s2); border-radius: var(--r-small); background: rgb(9 9 11 / .72); transition: opacity var(--fast); }
+@media (hover: hover) { .shot .icon { opacity: 0; } .shot:hover .icon, .shot:focus-visible .icon { opacity: 1; } }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+
+/* ---- Umbra: one screen, and a dock to change what is on it ---- */
+#umbra { display: grid; gap: var(--s6); padding-top: 0; }
+.desk { position: relative; display: grid; gap: var(--s6); }
+.desk::before { content: ""; position: absolute; z-index: -1; inset: calc(-4 * var(--s7)); bottom: 0; background: radial-gradient(closest-side, var(--glow), transparent); pointer-events: none; }
+.stack { display: grid; gap: var(--s5); }
+.ready .stack > * { grid-area: 1 / 1; transition: opacity var(--fast), visibility var(--fast); }
+.ready .stack > :not(.on) { opacity: 0; visibility: hidden; }
+.desk .shot { box-shadow: var(--float); }
+.note { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s2) var(--s7); align-content: start; }
+.dock { position: relative; justify-self: center; display: flex; margin-top: calc(-1 * (var(--s6) + var(--s7))); padding: var(--s2); border-radius: var(--r-large); }
+.dock button { position: relative; display: grid; justify-items: center; gap: var(--s1); width: 88px; padding-block: var(--s2); border-radius: var(--r-small); color: var(--dim); font: var(--t-small); transition: color var(--fast), background var(--fast); }
+.dock button:hover { color: var(--text); background: var(--fill); }
+.dock button:active { background: var(--press); }
+.dock [aria-selected=true] { color: var(--text); }
+.dock img { width: 40px; height: 40px; border-radius: var(--r-small); }
+.mark { position: absolute; inset-block: var(--s2); left: var(--s2); width: 88px; border-radius: var(--r-small); background: var(--select); }
+summary { display: flex; align-items: center; gap: var(--s2); width: fit-content; min-height: var(--control); font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary .icon { transition: rotate var(--fast); }
+[open] > summary .icon { rotate: 180deg; }
+details .words { padding-block: var(--s2) var(--s4); }
+#umbra .split { align-items: baseline; }
+
+/* ---- About and contact ---- */
+#mail a { text-underline-offset: 4px; text-decoration-color: var(--dim); overflow-wrap: anywhere; }
+#mail a:hover { text-decoration-color: var(--text); }
+
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: var(--s4); background: rgb(9 9 11 / .94); color: var(--text); }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s4); }
+dialog .round { justify-self: end; }
+dialog div { overflow: auto; display: grid; place-items: center; }
+dialog img { width: auto; max-width: 100%; max-height: 100%; border-radius: var(--r-large); }
+
+/* ---- Tablet and phone: same tokens, one step down the type scale ---- */
+@media (max-width: 860px) {
+  :root { --t-h1: 600 40px/48px Inter, system-ui, sans-serif; --t-h2: 600 28px/32px Inter, system-ui, sans-serif; --t-h3: 600 20px/28px Inter, system-ui, sans-serif; --t-lead: 400 20px/28px Inter, system-ui, sans-serif; }
+  .wrap { padding: var(--s7) var(--s4); }
+  .split, .note { grid-template-columns: minmax(0, 1fr); }
+  #umbra, .desk { gap: var(--s5); }
+  #umbra .split { gap: var(--s2); }
+  #contact .btn { padding-inline: var(--s4); }
+  #copy { min-width: 120px; }
+  .phones { gap: var(--s2); }
+  .phones .shot, .phones img { border-radius: var(--r-small); }
+  .phones .icon { right: var(--s1); bottom: var(--s1); }
+  .desk::before { inset-inline: calc(-1 * var(--s4)); }
+  .dock { justify-self: stretch; margin-top: calc(-1 * var(--s3)); padding: var(--s1); }
+  .dock button, .mark { flex: 1; width: auto; }
+  .dock button { height: var(--control); place-items: center; padding: 0; }
+  .dock span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dock img { width: 32px; height: 32px; }
+  .mark { inset-block: var(--s1); left: var(--s1); }
+  /* let the picture be panned at a readable size */
+  dialog img { max-width: none; max-height: none; height: min(100%, 560px); }
+  dialog div { place-items: center start; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #18181b; -webkit-backdrop-filter: none; backdrop-filter: none; } }
