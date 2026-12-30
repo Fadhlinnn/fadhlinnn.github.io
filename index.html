@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fadhlin: projects</title>
-<meta name="description" content="Fadhlin is an AI student building software around cars and computers.">
+<meta name="description" content="Fadhlin is an AI student who builds software for cars and computers.">
 <meta property="og:title" content="Fadhlin: projects">
 <meta property="og:description" content="My own Windows desktop with its own apps, a car trouble checker, a workout tracker, and a home screen for my Proton Inspira.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fadhlinnn.github.io/">
+<!-- The picture people see when the link is shared. It needs the full address. -->
+<meta property="og:image" content="https://fadhlinnn.github.io/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I build software for cars and computers. A screenshot of Umbra, my own Windows desktop.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="umbra/icon-umbra.webp">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,8 +37,9 @@
   <a href="#contact">Contact</a>
 </nav>
 
-<header class="wrap">
-  <h1>I'm Fadhlin, an AI student building software around cars and computers.</h1>
+<header class="wrap head">
+  <h1>I build software for cars and computers.</h1>
+  <p class="lead">I'm Fadhlin, an AI student.</p>
 </header>
 
 <main id="projects">
@@ -42,17 +49,17 @@
     <h2>Umbra</h2>
     <p class="lead">My own desktop for Windows, and the apps that live on it.</p>
   </div>
-  <!-- To add an app: one "shot", one "note" with the same name, and two pictures in the umbra folder
-       (name.webp and icon-name.webp). The script builds the dock from the notes. -->
+  <!-- To add an app: one "shot", one "note" with the same name, and three pictures in the umbra folder:
+       name.webp (1600x900), name-phone.webp (a 900x900 close-up for phones) and icon-name.webp. The script builds the dock from the notes. -->
   <div class="desk" id="desk">
     <div class="stack">
-      <button class="shot" id="shot-umbra"><img src="umbra/umbra.webp" width="1600" height="900" alt="Umbra desktop: an open notch with music, processor, memory and battery, and a dock down the left side, over a photo of Mount Fuji"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-      <button class="shot" id="shot-inkling"><img src="umbra/inkling.webp" width="1600" height="900" alt="Inkling, an offline file search: one search box, and a list of the folders it may read"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-      <button class="shot" id="shot-strata"><img src="umbra/strata.webp" width="1600" height="900" alt="Strata, a file explorer: subjects down the left side, recent files, and new downloads waiting to be sorted"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-      <button class="shot" id="shot-nullglow"><img src="umbra/nullglow.webp" width="1600" height="900" alt="Nullglow, a web browser: a start page with a greeting and a search box, and tabs down the left side"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-      <button class="shot" id="shot-caret"><img src="umbra/caret.webp" width="1600" height="900" alt="Caret, a terminal: the command git reset --hard with each part explained, and a warning that changes in three files would be lost"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-      <button class="shot" id="shot-lumen"><img src="umbra/lumen.webp" width="1600" height="900" alt="Lumen, a settings app: switches for Wi-Fi and Bluetooth, sliders for sound and brightness, and free space on each drive"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-      <button class="shot" id="shot-jembatan"><img src="umbra/jembatan.webp" width="1600" height="900" alt="Jembatan, a bridge to a phone: a photo, a link, a message and a PDF received from an iPhone"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="shot" id="shot-umbra"><picture><source media="(max-width: 600px)" srcset="umbra/umbra-phone.webp" width="900" height="900"><img src="umbra/umbra.webp" width="1600" height="900" alt="Umbra desktop: an open notch with music, processor, memory and battery, and a dock down the left side, over a photo of Mount Fuji"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="shot" id="shot-inkling"><picture><source media="(max-width: 600px)" srcset="umbra/inkling-phone.webp" width="900" height="900"><img src="umbra/inkling.webp" width="1600" height="900" alt="Inkling, an offline file search: one search box, and a list of the folders it may read"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="shot" id="shot-strata"><picture><source media="(max-width: 600px)" srcset="umbra/strata-phone.webp" width="900" height="900"><img src="umbra/strata.webp" width="1600" height="900" alt="Strata, a file explorer: subjects down the left side, recent files, and new downloads waiting to be sorted"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="shot" id="shot-nullglow"><picture><source media="(max-width: 600px)" srcset="umbra/nullglow-phone.webp" width="900" height="900"><img src="umbra/nullglow.webp" width="1600" height="900" alt="Nullglow, a web browser: a start page with a greeting and a search box, and tabs down the left side"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="shot" id="shot-caret"><picture><source media="(max-width: 600px)" srcset="umbra/caret-phone.webp" width="900" height="900"><img src="umbra/caret.webp" width="1600" height="900" alt="Caret, a terminal: the command git reset --hard with each part explained, and a warning that changes in three files would be lost"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="shot" id="shot-lumen"><picture><source media="(max-width: 600px)" srcset="umbra/lumen-phone.webp" width="900" height="900"><img src="umbra/lumen.webp" width="1600" height="900" alt="Lumen, a settings app: switches for Wi-Fi and Bluetooth, sliders for sound and brightness, and free space on each drive"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="shot" id="shot-jembatan"><picture><source media="(max-width: 600px)" srcset="umbra/jembatan-phone.webp" width="900" height="900"><img src="umbra/jembatan.webp" width="1600" height="900" alt="Jembatan, a bridge to a phone: a photo, a link, a message and a PDF received from an iPhone"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
     </div>
     <div class="stack">
       <div class="note" id="note-umbra"><h3>Desktop</h3><p class="lead">A notch, a dock and a Start menu replace the Windows taskbar. One shortcut finds any app, file, browser tab or command.</p></div>
@@ -93,7 +100,7 @@
       <a class="link" href="https://github.com/Fadhlinnn/kereta-sakit-apa">Code</a>
     </div>
   </div>
-  <button class="shot"><img src="img/kereta-sakit-apa.jpg" width="984" height="634" loading="lazy" alt="Kereta sakit apa? home screen: twelve dashboard warning lights to tap, and a search box for other symptoms"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+  <button class="shot"><picture><source media="(max-width: 600px)" srcset="img/kereta-sakit-apa-phone.webp" width="900" height="900"><img src="img/kereta-sakit-apa.webp" width="1968" height="1268" loading="lazy" alt="Kereta sakit apa? home screen: twelve dashboard warning lights to tap, and a search box for other symptoms"></picture><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
 </section>
 
 <section class="wrap split" id="workout-tracker">

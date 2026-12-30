@@ -53,6 +53,7 @@ symbol * { vector-effect: non-scaling-stroke; } /* same line thickness at 16 and
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6) var(--s7); align-items: start; }
 .words { display: grid; gap: var(--s4); justify-items: start; }
 .head { display: grid; gap: var(--s2); }
+header.head { gap: var(--s4); }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); margin-top: var(--s2); }
 
 /* ---- Controls: three kinds, all 48 high ---- */
